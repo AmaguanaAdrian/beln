@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040308" />
+  <meta name="description" content="Mi negrita — Incluso sin hablar, pienso en ti." />
+  <title>Mi negrita — Incluso sin hablar, pienso en ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo 3D principal -->
+  <canvas id="scene" aria-label="Rosa generativa luminosa en 3D"></canvas>
+
+  <!-- Encabezado personalizado (esquina superior izquierda) -->
+  <header class="hero-header ui-chrome" id="heroHeader">
+    <div class="brand-line">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <h1 class="brand-title">Mi negrita</h1>
+    </div>
+    <p class="hero-subtitle">Incluso sin hablar, pienso en ti.</p>
+    <p class="hero-whisper">En cada silencio, mi mente siempre vuelve a ti.</p>
+  </header>
+
+  <!-- Dedicatoria flotante inferior sutil -->
+  <div class="dedication-ribbon" id="dedicationRibbon" hidden aria-live="polite"></div>
+
+  <div class="memory-carousel" id="memoryCarousel">
+    <button class="memory-preview" id="memoryPreview" type="button">
+      <img id="memoryImage" src="fotos/recuerdo-1.jpg" alt="" width="82" height="58" />
+      <span class="memory-caption" id="memoryCaption">«Un instante contigo basta para iluminar toda mi noche.»</span>
+    </button>
+  </div>
+
+  <!-- Barra flotante superior derecha -->
+  <div class="top-actions ui-chrome" id="topActions">
+    <button class="pill-action memories-trigger" id="btnMemories" type="button" title="Ver nuestros recuerdos (G)" aria-label="Abrir galería de recuerdos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+        <circle cx="8.5" cy="10" r="1.5"></circle>
+        <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.1 0L6 19"></path>
+      </svg>
+      <span class="btn-label">Recuerdos</span>
+      <span class="badge-count">6</span>
+    </button>
+
+    <button class="pill-action" id="btnAudio" type="button" title="Audio ambiental (M)" aria-label="Activar o desactivar música ambiental">
+      <svg id="iconAudioOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="iconAudioOn" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span class="btn-label">Audio</span>
+    </button>
+
+    <button class="pill-action" id="btnCinema" type="button" title="Modo cine (H)" aria-label="Activar modo cine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span class="btn-label">Modo Cine</span>
+    </button>
+
+    <button class="pill-action studio-trigger" id="btnTogglePanel" type="button" title="Abrir controles" aria-label="Mostrar u ocultar estudio" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+        <line x1="1" y1="14" x2="7" y2="14"></line>
+        <line x1="9" y1="8" x2="15" y2="8"></line>
+        <line x1="17" y1="16" x2="23" y2="16"></line>
+      </svg>
+      <span class="btn-label">Controles</span>
+    </button>
+  </div>
+
+  <!-- Botón discreto para salir del Modo Cine -->
+  <button class="cinema-exit hidden" id="btnExitCinema" type="button" aria-label="Salir del modo cine">
+    Mostrar controles (H)
+  </button>
+
+  <!-- Panel de Estudio translúcido (sin botón de copiar enlace) -->
+  <aside class="studio-panel ui-chrome collapsed" id="studioPanel" aria-label="Panel de personalización">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Estudio Generativo</h2>
+        <p class="panel-subtitle">Filotaxis áurea · 137.5°</p>
+      </div>
+      <div class="render-metrics" aria-label="Rendimiento de la animación">
+        <span id="fpsCounter">—</span> FPS · <span id="particleBadge">4.500</span>
+      </div>
+      <button class="close-btn" id="btnClosePanel" type="button" aria-label="Cerrar panel">&times;</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="action-grid">
+        <button type="button" class="action-btn accent" id="btnRebloom">✦ Dispersar y renacer</button>
+        <button type="button" class="action-btn" id="btnPause" aria-pressed="false">Pausar</button>
+        <button type="button" class="action-btn" id="btnSavePng">Capturar PNG</button>
+        <button type="button" class="action-btn" id="btnPanelAudio" aria-pressed="false">Audio apagado</button>
+      </div>
+
+      <!-- Paletas luminosas -->
+      <div class="control-group">
+        <label class="control-label">Paleta Cromática</label>
+        <div class="palette-grid" id="paletteGrid">
+          <button type="button" class="palette-chip active" data-palette="neonRose" title="Rosa Neón">
+            <span class="swatch" style="--c1:#e11d48; --c2:#ffd1e6;"></span>
+            <span>Carmesí</span>
+          </button>
+          <button type="button" class="palette-chip" data-palette="violet" title="Cyberpunk">
+            <span class="swatch" style="--c1:#ec4899; --c2:#22d3ee;"></span>
+            <span>Cyberpunk</span>
+          </button>
+          <button type="button" class="palette-chip" data-palette="golden" title="Luz Dorada">
+            <span class="swatch" style="--c1:#f59e0b; --c2:#fef08a;"></span>
+            <span>Oro</span>
+          </button>
+          <button type="button" class="palette-chip" data-palette="sapphire" title="Zafiro Estelar">
+            <span class="swatch" style="--c1:#2563eb; --c2:#67e8f9;"></span>
+            <span>Hielo</span>
+          </button>
+          <button type="button" class="palette-chip" data-palette="aurora" title="Aurora Iridescente">
+            <span class="swatch" style="--c1:#10b981; --c2:#d946ef;"></span>
+            <span>Aurora</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Símbolos tejidos -->
+      <div class="control-group">
+        <label class="control-label">Caracteres y Símbolos</label>
+        <div class="pill-row">
+          <button type="button" class="pill-btn active" data-charset="code">Código</button>
+          <button type="button" class="pill-btn" data-charset="math">Matemáticas</button>
+          <button type="button" class="pill-btn" data-charset="poetic">Poético</button>
+          <button type="button" class="pill-btn" data-charset="spark">Puro destello</button>
+        </div>
+      </div>
+
+      <!-- Dedicatoria tejida en los pétalos -->
+      <div class="control-group">
+        <label class="control-label" for="dedicationInput">Dedicatoria tejida en los pétalos</label>
+        <button class="text-action" type="button" id="clearDedication">Limpiar</button>
+        <input
+          id="dedicationInput"
+          class="text-input"
+          type="text"
+          maxlength="64"
+          value="Mi negrita"
+          placeholder="Escribe tu mensaje..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Apertura de la rosa -->
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="bloomSlider">Apertura de la rosa</label>
+          <span class="slider-value" id="bloomValue">88%</span>
+        </div>
+        <input id="bloomSlider" class="range-slider" type="range" min="0.18" max="1.35" step="0.01" value="0.88" />
+      </div>
+
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="speedSlider">Velocidad de rotación</label>
+          <span class="slider-value" id="speedValue">0.45×</span>
+        </div>
+        <input id="speedSlider" class="range-slider" type="range" min="0" max="2.4" step="0.05" value="0.45" />
+      </div>
+
+      <!-- Luminosidad -->
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="glowSlider">Intensidad de luz</label>
+          <span class="slider-value" id="glowValue">1.15</span>
+        </div>
+        <input id="glowSlider" class="range-slider" type="range" min="0.55" max="2" step="0.05" value="1.15" />
+      </div>
+
+      <div class="control-group">
+        <div class="slider-header">
+          <label class="control-label" for="densitySlider">Densidad de partículas</label>
+          <span class="slider-value" id="densityValue">4.500</span>
+        </div>
+        <input id="densitySlider" class="range-slider" type="range" min="2000" max="6000" step="250" value="4500" />
+      </div>
+
+      <!-- Interruptores -->
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <input type="checkbox" id="chkCaption" checked />
+          <span class="toggle-track"></span>
+          <span>Mostrar frase poética</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chkCarousel" checked />
+          <span class="toggle-track"></span>
+          <span>Mostrar carrusel de recuerdos</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="chkFireflies" checked />
+          <span class="toggle-track"></span>
+          <span>Luciérnagas y estelas</span>
+        </label>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Modal Galería de Recuerdos (estilo cristal luminoso) -->
+  <div class="gallery-modal hidden" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryCaption">
+    <div class="gallery-backdrop" id="galleryBackdrop"></div>
+
+    <div class="gallery-card">
+      <div class="gallery-top">
+        <div class="gallery-meta">
+          <span class="gallery-tag">✦ Nuestros Recuerdos</span>
+          <span class="gallery-counter" id="galleryCounter">1 / 6</span>
+        </div>
+        <div class="gallery-top-btns">
+          <button type="button" class="gallery-mini-btn" id="btnSlideshow" title="Reproducir presentación" aria-label="Iniciar o pausar presentación automática">
+            <span id="slideshowIcon">▶</span>
+            <span class="btn-label" id="slideshowLabel">Auto</span>
+          </button>
+          <button type="button" class="gallery-close-btn" id="btnCloseGallery" aria-label="Cerrar galería">&times;</button>
+        </div>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <div class="stage-ambient-bg" id="stageAmbientBg"></div>
+        <button type="button" class="nav-arrow prev" id="btnPrevPhoto" aria-label="Foto anterior">‹</button>
+        <figure class="photo-figure">
+          <img id="galleryImage" src="fotos/recuerdo-1.jpg" alt="Recuerdo especial" />
+        </figure>
+        <button type="button" class="nav-arrow next" id="btnNextPhoto" aria-label="Foto siguiente">›</button>
+      </div>
+
+      <div class="gallery-footer">
+        <p class="gallery-caption" id="galleryCaption"></p>
+        <div class="thumb-strip" id="thumbStrip" role="group" aria-label="Miniaturas de recuerdos"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pista discreta de interacción -->
+  <footer class="gesture-hint ui-chrome" id="gestureHint">
+    <span>Arrastra para rotar · Rueda o pellizca para acercar · Doble toque para renacer · H Modo Cine</span>
+  </footer>
+
+  <!-- Toast de confirmación -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
